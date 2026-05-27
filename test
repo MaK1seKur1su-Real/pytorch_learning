@@ -1,0 +1,29 @@
+import torch
+import torch.nn as nn
+
+# 定义一个 1 输入、4 输出的线性层
+layer1 = nn.Linear(1, 4)
+relu = nn.ReLU()
+
+# 输入一个 x
+x = torch.tensor([[2.0]])
+
+# 查看第一层的参数
+print("layer1.weight =")
+print(layer1.weight)
+
+print("\nlayer1.bias =")
+print(layer1.bias)
+
+# 计算 4 个隐藏特征
+h = layer1(x)
+a = relu(h)
+
+print("\n输入 x =")
+print(x)
+
+print("\n经过 Linear(1, 4) 后的 h =")
+print(h)
+
+print("\n经过 ReLU 后的 a =")
+print(a)
